@@ -15,16 +15,17 @@
   <ul id="todo-list"></ul>
 
   <script>
-    const form = document.getElementById("todo-form");
-    const input = document.getElementById("todo-input");
-    const list = document.getElementById("todo-list");
+  const form = document.getElementById("todo-form");
+  const input = document.getElementById("todo-input");
+  const list = document.getElementById("todo-list");
 
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
+  const savedTodos = localStorage.getItem("todos");
+  let todos = savedTodos ? JSON.parse(savedTodos) : [];
 
-      const text = input.value.trim();
-      if (!text) return;
+  function renderTodos() {
+    list.replaceChildren();
 
+    todos.forEach(function (text, index) {
       const item = document.createElement("li");
       const label = document.createElement("span");
       const deleteButton = document.createElement("button");
@@ -33,14 +34,30 @@
       deleteButton.textContent = "删除";
       deleteButton.type = "button";
       deleteButton.addEventListener("click", function () {
-        item.remove();
+        todos.splice(index, 1);
+        localStorage.setItem("todos", JSON.stringify(todos));
+        renderTodos();
       });
 
       item.append(label, " ", deleteButton);
       list.appendChild(item);
-      input.value = "";
-      input.focus();
     });
-  </script>
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const text = input.value.trim();
+    if (!text) return;
+
+    todos.push(text);
+    localStorage.setItem("todos", JSON.stringify(todos));
+    renderTodos();
+    input.value = "";
+    input.focus();
+  });
+
+  renderTodos();
+</script>
 </body>
 </html>
