@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>我的待办事项</title>
+</head>
+<body>
+  <h1>我的待办事项</h1>
+
+  <form id="todo-form">
+    <input id="todo-input" type="text" placeholder="输入待办事项" required>
+    <button type="submit">添加</button>
+  </form>
+
+  <ul id="todo-list"></ul>
+
+  <script>
+    const form = document.getElementById("todo-form");
+    const input = document.getElementById("todo-input");
+    const list = document.getElementById("todo-list");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const text = input.value.trim();
+      if (!text) return;
+
+      const item = document.createElement("li");
+      const label = document.createElement("span");
+      const deleteButton = document.createElement("button");
+
+      label.textContent = text;
+      deleteButton.textContent = "删除";
+      deleteButton.type = "button";
+      deleteButton.addEventListener("click", function () {
+        item.remove();
+      });
+
+      item.append(label, " ", deleteButton);
+      list.appendChild(item);
+      input.value = "";
+      input.focus();
+    });
+  </script>
+</body>
+</html>
